@@ -1,5 +1,6 @@
 /**
  * Pure educational engines for hardware wallet integration posture.
+ * Does not talk to a device. Never paste a seed.
  */
 
 import type {
@@ -128,3 +129,44 @@ export function analyzeHardwarePitfalls(
 
   return pitfalls;
 }
+
+export type ReadinessBand = "clear" | "partial" | "unsafe";
+
+/** 100 is clear, 1–99 is partial, 0 is unsafe. Does not talk to a device. */
+export function readinessBand(posture: HardwareIntegrationPosture): ReadinessBand {
+  const { score } = scoreHardwareReadiness(posture);
+  if (score === 100) return "clear";
+  if (score === 0) return "unsafe";
+  return "partial";
+}
+
+export function passedCount(posture: HardwareIntegrationPosture): number {
+  return scoreHardwareReadiness(posture).items.filter((i) => i.passed).length;
+}
+
+export function failedCount(posture: HardwareIntegrationPosture): number {
+  return scoreHardwareReadiness(posture).items.filter((i) => !i.passed).length;
+}
+
+/** High-level pitfalls only. The synthetic "ok" row is not counted. */
+export function highPitfallCount(posture: HardwareIntegrationPosture): number {
+  return analyzeHardwarePitfalls(posture).filter((p) => p.level === "high").length;
+}
+
+/** True only when every checklist item passed. Never paste a seed. */
+export function isClearPosture(posture: HardwareIntegrationPosture): boolean {
+  return readinessBand(posture) === "clear" && highPitfallCount(posture) === 0;
+}
+
+export const ALL_CLEAR: HardwareIntegrationPosture = {
+  noSeedInBrowser: true,
+  ownerNotUsedDaily: true,
+  clearTxPreview: true,
+  secondaryRecoveryPath: true,
+  errorPathsHandled: true,
+};
+
+export const SEED_IN_PAGE: HardwareIntegrationPosture = {
+  ...ALL_CLEAR,
+  noSeedInBrowser: false,
+};
