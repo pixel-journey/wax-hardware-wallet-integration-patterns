@@ -1,11 +1,13 @@
 # Hardware readiness is five booleans — not a Ledger driver
 
 > **Trust:** `educational-reference`  
-> **Course:** [EDUCATION.md](EDUCATION.md)
+> **Course:** [EDUCATION.md](EDUCATION.md) · sign gate [docs/HARDWARE-SIGN.md](docs/HARDWARE-SIGN.md)
 
 **One-sentence goal:** Score whether a seed stays off the page, owner is not the daily key, the preview is clear, a second recovery path exists, and cancel / disconnect / timeout are all handled.
 
-**Code under test:** `npm test` (16). Does not talk to a device. **Never paste a seed.**
+**Code under test:** `npm test`. Does not talk to a device. **Never paste a seed.**
+
+`canPromptDevice` refuses empty previews, seed/private-key fields, and **owner** used for routine fee/auth actions. `classifyDeviceError` stabilizes cancel / disconnect / timeout UX.
 
 Official: [WAX permissions](https://docs.wax.io/build/core-concepts/permissions) · [WharfKit](https://wharfkit.com/).
 
@@ -19,6 +21,7 @@ Official: [WAX permissions](https://docs.wax.io/build/core-concepts/permissions)
 | Empty drill | score 0 |
 | Cancel only | error paths not handled |
 | Cancel + disconnect + timeout | error paths handled |
+| Empty preview before device | **Refused** |
 
 ## Related
 
