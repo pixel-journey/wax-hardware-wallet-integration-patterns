@@ -58,7 +58,10 @@ export function looksLikeSeedOrPrivateKey(s: string): boolean {
 export function canPromptDevice(
   intent: SignIntent
 ): { ok: false; reason: string } | { ok: true; permission: string; executed: false } {
-  if (intent.seedOrPrivateKeyField && looksLikeSeedOrPrivateKey(intent.seedOrPrivateKeyField)) {
+  // Isolation is already broken if the host collected this field at all.
+  // Do not wait for keyword / WIF patterns: a mnemonic such as "abandon …"
+  // must still refuse the device prompt.
+  if (intent.seedOrPrivateKeyField?.trim()) {
     return fail("hardware isolation broken: seed or private key must never enter the page");
   }
   if (!intent.previewLines.length || intent.previewLines.every((l) => !l.trim())) {
