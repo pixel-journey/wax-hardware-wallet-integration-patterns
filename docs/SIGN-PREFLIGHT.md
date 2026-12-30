@@ -9,7 +9,11 @@ Before `canPromptDevice`, the host should already know the origin is the right c
 | `chain_id` | Not equal to expected WAX mainnet (or host override) |
 | Head age | Older than **180** seconds (catalog band; refresh `get_info`) |
 
-Teaching constant: `WAX_MAINNET_CHAIN_ID`. Re-check against a live `get_info` before shipping a product.
+Teaching constant `WAX_MAINNET_CHAIN_ID` (verified 2026-12-30 via `get_info` on `wax.greymass.com`):
+
+`1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4`
+
+Always re-check before shipping a product constant. An older incorrect suffix was corrected in this lab so it matches the msig lab and live nodes.
 
 ```ts
 const pre = planSignPreflight({
