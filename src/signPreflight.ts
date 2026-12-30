@@ -7,9 +7,12 @@
  * reach the device screen.
  */
 
-/** WAX mainnet chain_id (re-check against a live get_info). */
+/**
+ * WAX mainnet chain_id from get_info (verified 2026-12-30 against
+ * wax.greymass.com). Always re-check before shipping a product constant.
+ */
 export const WAX_MAINNET_CHAIN_ID =
-  "1064487b3cd1a897ce03ae5b6a865651747e2e95edb023a8dbe749a7e6b4a55e";
+  "1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4";
 
 /** Same band used elsewhere in the catalog for push refusal. */
 export const MAX_HEAD_AGE_SEC = 180;
